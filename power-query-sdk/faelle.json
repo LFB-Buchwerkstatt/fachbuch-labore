@@ -42,7 +42,7 @@
     },
     {
       "fall": "04-schemaquarantaene.pq",
-      "quell_sha256": "95ce675d763bfb46c8279f8e1334f0ad54e9abe6fb68137d0d4c9cf1d765f74a",
+      "quell_sha256": "1a9e52c7f6c95059f13b4e522e2d9bb92409c237205002d3bcdbd2f29b58258f",
       "erwarteter_fehler": null
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "fall": "06-parallele-listen.pq",
-      "quell_sha256": "5dec50fb400677af09f768084632aec57f7e5105f94ed1073dbc7744ee18a863",
+      "quell_sha256": "0a9e093545160318522d11ef92672cc18a6b726b2e775da191675c45212cdd7d",
       "erwarteter_fehler": null
     },
     {
@@ -106,13 +106,18 @@
       "erwarteter_fehler": null
     },
     {
+      "fall": "08-zaehlerstaende.pq",
+      "quell_sha256": "f5a8bbe9cec68458fd9568e04f483cf7442315311bd00ac7d3b0ecb1e08ca0e3",
+      "erwarteter_fehler": null
+    },
+    {
       "fall": "08-zellfehler-und-meldeluecken.pq",
       "quell_sha256": "dddbd98b6f768ccf62b3243172c33723492a50ffbe85af307a7b3a38f1c92fe7",
       "erwarteter_fehler": null
     },
     {
       "fall": "09-eingangssnapshot.pq",
-      "quell_sha256": "42f116b0a0d623ff274c8b44bb54ea4145f4e0378d856d381dec9839cfcf6157",
+      "quell_sha256": "e2678d5d85207bd291696f22a6ac47472d384f7fba476b52a822745ee4620d93",
       "erwarteter_fehler": null
     },
     {
@@ -132,7 +137,7 @@
     },
     {
       "fall": "10-deltaketten.pq",
-      "quell_sha256": "9d888decab03466cbc7e13a7b43c056d279e450e94c19a830858ac87868be287",
+      "quell_sha256": "6963022d114f8f9d88c6d7764a9ea039b124cb499cef25d93b0141175a5a8c87",
       "erwarteter_fehler": null
     },
     {
@@ -152,7 +157,7 @@
     },
     {
       "fall": "11-intervallpruefung.pq",
-      "quell_sha256": "20ac5fc042962ebc4fffeaf7c128d48d4cca611228326f3cc7420c053e1de44d",
+      "quell_sha256": "4fe6c9db4e1c478841ca6ef0709e5d5a304ac5242b030b311bd73403bdc2b008",
       "erwarteter_fehler": null
     },
     {
@@ -227,7 +232,7 @@
     },
     {
       "fall": "19-audit-teilrefresh.pq",
-      "quell_sha256": "300270cc3d51c6a2822ff40522bad42e1fa778c2dcaf3efdee0b12e8448eb367",
+      "quell_sha256": "c56d952817945eb4fa6da1586ec52edadf8ae63b1e39fddc7cab462d36fd9804",
       "erwarteter_fehler": null
     },
     {
@@ -257,17 +262,17 @@
     },
     {
       "fall": "21-belegschluessel-abgleichen.pq",
-      "quell_sha256": "c0a956229ea4c9d434330179e1ac6de602795483b243275cb5699d5746d63849",
+      "quell_sha256": "ffd79e9223d3a2894efcd8e7fbbd3cfff1847bc36209099e3631c1627881d240",
       "erwarteter_fehler": null
     },
     {
       "fall": "21-toleranz-und-vollstaendigkeit.pq",
-      "quell_sha256": "13e24216ed8a29df766791885b32fcd55f92ec1ee2991bcf355a90078a9956f9",
+      "quell_sha256": "38f8634669170012b53d1e032653eeb0735996ffd95c972a66c59a89d0b7723b",
       "erwarteter_fehler": null
     },
     {
       "fall": "21-uebergabebilanz.pq",
-      "quell_sha256": "c69f2e7c5850c25c73f7964a1089432f1fdac8ba25af42bddaebc51aff13b1d9",
+      "quell_sha256": "e2ce7ce2c68125d6c2678b6f18f957f45fca35e2bdc807941d9d527c586dd412",
       "erwarteter_fehler": null
     },
     {

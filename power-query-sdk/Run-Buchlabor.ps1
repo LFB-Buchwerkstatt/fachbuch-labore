@@ -27,7 +27,9 @@ try {
     & $pqtest version
     if ($LASTEXITCODE -ne 0) { throw "PQTest version exited with $LASTEXITCODE." }
 
-    & $pqtest set-credential --extension $connector --queryFile $query --authenticationKind Anonymous
+    $anonymous = & $pqtest credential-template --extension $connector --queryFile $query --authenticationKind Anonymous
+    if ($LASTEXITCODE -ne 0) { throw "PQTest credential-template exited with $LASTEXITCODE." }
+    $anonymous | & $pqtest set-credential --extension $connector --queryFile $query
     if ($LASTEXITCODE -ne 0) { throw "PQTest set-credential exited with $LASTEXITCODE." }
 
     & $pqtest run-test --extension $connector --queryFile $query --prettyPrint --trxReportPath $reports
