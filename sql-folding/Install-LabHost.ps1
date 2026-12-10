@@ -11,10 +11,14 @@ if ((Get-FileHash $bootstrap -Algorithm SHA256).Hash -ne '20dc88a334b8e9344042f3
 if ((Get-AuthenticodeSignature $bootstrap).Status -ne 'Valid') {
     throw 'Microsoft installer signature is invalid.'
 }
-Start-Process -FilePath $bootstrap -ArgumentList '/ACTION=Download', '/MEDIATYPE=ISO', "/MEDIAPATH=`"$media`"", '/QUIET' -Wait -PassThru |
-    ForEach-Object { if ($_.ExitCode -ne 0) { throw "Microsoft media downloader returned $($_.ExitCode)." } }
+$downloadOptions = @('/ACTION=Download', '/MEDIATYPE=ISO', "/MEDIAPATH=`"$media`"", '/QUIET', '/IACCEPTSQLSERVERLICENSETERMS')
+$downloader = Start-Process -FilePath $bootstrap -ArgumentList $downloadOptions -Wait -PassThru
 $iso = @(Get-ChildItem $media -Filter '*.iso' -Recurse -File)
-if ($iso.Count -ne 1) { throw "Expected one Enterprise Developer ISO, found $($iso.Count)." }
+if ($iso.Count -ne 1) {
+    Write-Host "Media downloader process exit code: $($downloader.ExitCode)"
+    Get-ChildItem $media -Recurse | Select-Object Name, Length | Format-Table | Out-String | Write-Host
+    throw "Expected one Enterprise Developer ISO, found $($iso.Count)."
+}
 $volume = Mount-DiskImage -ImagePath $iso[0].FullName -PassThru | Get-Volume
 $setup = "$($volume.DriveLetter):\setup.exe"
 if ((Get-AuthenticodeSignature $setup).Status -ne 'Valid') { throw 'SQL Server setup signature is invalid.' }
@@ -27,7 +31,7 @@ try {
         '/UpdateEnabled=False', '/INDICATEPROGRESS', '/IACCEPTSQLSERVERLICENSETERMS'
     )
     $process = Start-Process -FilePath $setup -ArgumentList $options -NoNewWindow -Wait -PassThru
-    if ($process.ExitCode -ne 0) { throw "Microsoft SQL Server setup returned $($process.ExitCode)." }
+    if ($null -ne $process.ExitCode -and $process.ExitCode -notin @(0, 3010)) { throw "Microsoft SQL Server setup returned $($process.ExitCode)." }
 }
 finally {
     Dismount-DiskImage -ImagePath $iso[0].FullName

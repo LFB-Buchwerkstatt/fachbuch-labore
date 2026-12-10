@@ -10,7 +10,7 @@ $model = 'BuchlaborFaltung'
 
 function Invoke-LabSql {
     param([string]$Query, [string]$Target = 'master')
-    Invoke-Sqlcmd -ServerInstance $sqlServer -Database $Target -Query $Query -AbortOnError -Encrypt Optional
+    Invoke-Sqlcmd -ServerInstance $sqlServer -Database $Target -Query $Query -AbortOnError -Encrypt Optional -MaxCharLength 4194304 -DisableCommands -DisableVariables
 }
 
 function Invoke-LabModel {
