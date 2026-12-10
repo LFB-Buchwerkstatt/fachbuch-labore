@@ -1,3 +1,5 @@
+param([switch]$StaticSource)
+
 $ErrorActionPreference = 'Stop'
 Import-Module SqlServer -RequiredVersion 22.4.5.1
 $results = Join-Path $PSScriptRoot 'ergebnisse'
@@ -7,6 +9,8 @@ $sqlServer = 'localhost\LABPQ'
 $analysisServer = 'localhost\LABPQ'
 $database = 'PqBetrieb'
 $model = 'BuchlaborFaltung'
+$binding = if ($StaticSource) { 'Version mit statischer Quellenbindung' } else { 'Original mit benannten M-Parametern' }
+Write-Host $binding
 
 function Invoke-LabSql {
     param([string]$Query, [string]$Target = 'master')
@@ -40,14 +44,26 @@ $caseList = @(
     @{ name='Teilfaltung'; source='15-teilfaltung.pq'; args=''; columns=@('LieferID','ErfasstAm','Cent','Beleg'); rows=2800; cent=14267400 }
 )
 $types = @{ LieferID='int64'; ErfasstAm='dateTime'; Cent='int64'; Beleg='string'; Notiz='string' }
+$literalArguments = ('"' + $sqlServer + '", "' + $database + '"')
+$literalSource = "Sql.Database($literalArguments)"
+$dynamicSource = 'Sql.Database(Server, Datenbank)'
 $tables = foreach ($case in $caseList) {
     if ($case.source) {
         $original = (Get-Content (Join-Path $sourceDir $case.source) -Raw).Trim()
-        $expression = ('(' + $original + ')(LabServer, LabDatabase' + $case.args + ')')
+        $sourceBody = $original
+        if ($StaticSource) {
+            if ([regex]::Matches($original, [regex]::Escape($dynamicSource)).Count -ne 1) {
+                throw "Exactly one source call expected in $($case.source)."
+            }
+            $sourceBody = $original.Replace($dynamicSource, $literalSource)
+        }
+        $expression = ('(' + $sourceBody + ')(LabServer, LabDatabase' + $case.args + ')')
     }
     else {
-        $expression = 'Table.SelectColumns(Sql.Database(LabServer, LabDatabase){[Schema="dbo",Item="PqBetriebLieferung"]}[Data], {"LieferID","Cent"})'
+        $controlSource = if ($StaticSource) { $literalSource } else { 'Sql.Database(LabServer, LabDatabase)' }
+        $expression = ('Table.SelectColumns(' + $controlSource + '{[Schema="dbo",Item="PqBetriebLieferung"]}[Data], {"LieferID","Cent"})')
     }
+    $expression | Set-Content (Join-Path $results "$($case.name).expression.pq")
     $columns = foreach ($column in $case.columns) {
         @{ name=$column; sourceColumn=$column; dataType=$types[$column] }
     }
@@ -97,7 +113,9 @@ $failed = @()
 foreach ($case in $caseList) {
     $name = $case.name
     $mHash = if ($case.source) { (Get-FileHash (Join-Path $sourceDir $case.source) -Algorithm SHA256).Hash }
-    $record = [ordered]@{ quelle=$case.source; sha256=$mHash; variante=$case.args; status='started' }
+    $record = [ordered]@{
+        quelle=$case.source; sha256=$mHash; variante=$case.args; bindungsart=$binding; status='started'
+    }
     try {
         Invoke-LabSql $startCapture
         try {

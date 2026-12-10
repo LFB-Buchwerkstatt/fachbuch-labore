@@ -16,9 +16,9 @@ jobs:
       - name: Install SQL Server Enterprise Developer and Analysis Services
         shell: pwsh
         run: ./sql-folding/Install-LabHost.ps1
-      - name: Run the original M functions and capture SQL
+      - name: Run explicitly source-specialized M and capture SQL
         shell: pwsh
-        run: ./sql-folding/Run-SqlFolding.ps1
+        run: ./sql-folding/Run-SqlFolding.ps1 -StaticSource
       - name: Retain source SQL and model results
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
