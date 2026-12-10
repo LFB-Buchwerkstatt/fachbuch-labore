@@ -30,6 +30,7 @@ Invoke-LabSql 'CREATE LOGIN [NT SERVICE\MSOLAP$LABPQ] FROM WINDOWS;'
 Invoke-LabSql 'CREATE USER [NT SERVICE\MSOLAP$LABPQ] FOR LOGIN [NT SERVICE\MSOLAP$LABPQ]; GRANT SELECT ON OBJECT::dbo.PqBetriebLieferung TO [NT SERVICE\MSOLAP$LABPQ];' $database
 
 $caseList = @(
+    @{ name='Quellkontrolle'; source=$null; args=''; columns=@('LieferID','Cent'); rows=10000; cent=51005000 }
     @{ name='Faltversuch'; source='13-faltversuch.pq'; args=''; columns=@('LieferID','ErfasstAm','Cent'); rows=2800; cent=14267400 }
     @{ name='VariantenFaltung'; source='14-faltvarianten.pq'; args=', false'; columns=@('LieferID','ErfasstAm','Cent'); rows=2800; cent=14267400 }
     @{ name='VariantenLokal'; source='14-faltvarianten.pq'; args=', true'; columns=@('LieferID','ErfasstAm','Cent'); rows=2800; cent=14267400 }
@@ -40,8 +41,13 @@ $caseList = @(
 )
 $types = @{ LieferID='int64'; ErfasstAm='dateTime'; Cent='int64'; Beleg='string'; Notiz='string' }
 $tables = foreach ($case in $caseList) {
-    $original = (Get-Content (Join-Path $sourceDir $case.source) -Raw).Trim()
-    $expression = ('(' + $original + ')("' + $sqlServer + '", "' + $database + '"' + $case.args + ')')
+    if ($case.source) {
+        $original = (Get-Content (Join-Path $sourceDir $case.source) -Raw).Trim()
+        $expression = ('(' + $original + ')(LabServer, LabDatabase' + $case.args + ')')
+    }
+    else {
+        $expression = 'Table.SelectColumns(Sql.Database(LabServer, LabDatabase){[Schema="dbo",Item="PqBetriebLieferung"]}[Data], {"LieferID","Cent"})'
+    }
     $columns = foreach ($column in $case.columns) {
         @{ name=$column; sourceColumn=$column; dataType=$types[$column] }
     }
@@ -55,11 +61,16 @@ $source = @{
     connectionDetails=@{ protocol='tds'; address=@{ server=$sqlServer; database=$database } }
     credential=@{ AuthenticationKind='ServiceAccount'; kind='SQL'; path="$sqlServer;$database"; PrivacySetting='Private' }
 }
+$parameterMeta = ' meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]'
+$expressions = @(
+    @{ name='LabServer'; kind='m'; expression=('"' + $sqlServer + '"' + $parameterMeta) }
+    @{ name='LabDatabase'; kind='m'; expression=('"' + $database + '"' + $parameterMeta) }
+)
 $modelInfo = Invoke-ASCmd -Server $analysisServer -Query '<Discover xmlns="urn:schemas-microsoft-com:xml-analysis"><RequestType>DISCOVER_PROPERTIES</RequestType><Restrictions><RestrictionList><PropertyName>ProviderVersion</PropertyName></RestrictionList></Restrictions><Properties /></Discover>'
 $modelInfo | Set-Content (Join-Path $results 'ssas-version.xml')
 $null = Invoke-LabModel @{ createOrReplace=@{
     object=@{ database=$model }
-    database=@{ name=$model; compatibilityLevel=1500; model=@{ culture='en-US'; dataSources=@($source); tables=@($tables) } }
+    database=@{ name=$model; compatibilityLevel=1500; model=@{ culture='en-US'; expressions=$expressions; dataSources=@($source); tables=@($tables) } }
 } }
 
 $startCapture = @'
@@ -85,7 +96,7 @@ WHERE s.name=N'Buchlabor' AND t.target_name=N'ring_buffer';
 $failed = @()
 foreach ($case in $caseList) {
     $name = $case.name
-    $mHash = (Get-FileHash (Join-Path $sourceDir $case.source) -Algorithm SHA256).Hash
+    $mHash = if ($case.source) { (Get-FileHash (Join-Path $sourceDir $case.source) -Algorithm SHA256).Hash }
     $record = [ordered]@{ quelle=$case.source; sha256=$mHash; variante=$case.args; status='started' }
     try {
         Invoke-LabSql $startCapture
