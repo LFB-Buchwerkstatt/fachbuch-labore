@@ -6,7 +6,11 @@ $url = 'https://download.microsoft.com/download/dea8c210-c44a-4a9d-9d80-0c815788
 & curl.exe --fail --silent --show-error --location --retry 3 --output $iso $url
 if ($LASTEXITCODE -ne 0) { throw "Microsoft Enterprise Developer ISO download failed with $LASTEXITCODE." }
 if ((Get-Item -LiteralPath $iso).Length -ne 1265688576) { throw 'Unexpected Microsoft Enterprise Developer ISO size.' }
-Write-Host "Microsoft Enterprise Developer ISO SHA-256 $((Get-FileHash $iso -Algorithm SHA256).Hash)"
+$hash = (Get-FileHash $iso -Algorithm SHA256).Hash
+if ($hash -ne 'f78f869d44e8c2cbf93be16ce6ea52dd811636f046ded29e7a74dd1352134851') {
+    throw 'Unexpected Microsoft Enterprise Developer ISO checksum.'
+}
+Write-Host "Microsoft Enterprise Developer ISO SHA-256 $hash"
 $volume = Mount-DiskImage -ImagePath $iso -PassThru | Get-Volume
 $setup = "$($volume.DriveLetter):\setup.exe"
 $signature = Get-AuthenticodeSignature $setup

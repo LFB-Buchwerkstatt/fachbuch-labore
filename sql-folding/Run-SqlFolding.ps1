@@ -73,6 +73,7 @@ WITH (MAX_DISPATCH_LATENCY=1 SECONDS);
 ALTER EVENT SESSION [Buchlabor] ON SERVER STATE=START;
 '@
 $readCapture = @'
+SET QUOTED_IDENTIFIER ON;
 SELECT
     CAST(s.dropped_event_count AS int) AS DroppedBySession,
     CAST(t.target_data AS xml).value('(/RingBufferTarget/@truncated)[1]', 'int') AS Truncated,
