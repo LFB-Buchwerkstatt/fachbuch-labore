@@ -53,8 +53,7 @@ $tables = foreach ($case in $caseList) {
 $source = @{
     type='structured'; name="SQL/$sqlServer;$database"
     connectionDetails=@{ protocol='tds'; address=@{ server=$sqlServer; database=$database } }
-    credential=@{ AuthenticationKind='ServiceAccount'; kind='SQL'; path="$sqlServer;$database" }
-    privacySetting='Private'
+    credential=@{ AuthenticationKind='ServiceAccount'; kind='SQL'; path="$sqlServer;$database"; PrivacySetting='Private' }
 }
 $modelInfo = Invoke-ASCmd -Server $analysisServer -Query '<Discover xmlns="urn:schemas-microsoft-com:xml-analysis"><RequestType>DISCOVER_PROPERTIES</RequestType><Restrictions><RestrictionList><PropertyName>ProviderVersion</PropertyName></RestrictionList></Restrictions><Properties /></Discover>'
 $modelInfo | Set-Content (Join-Path $results 'ssas-version.xml')
