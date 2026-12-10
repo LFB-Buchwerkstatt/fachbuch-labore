@@ -1,0 +1,371 @@
+{
+  "prueffaelle": [
+    {
+      "fall": "02-csv-dialekt.pq",
+      "quell_sha256": "37a8b5eb26c5469e96ab32488767ffce44423f73cca78a5e200897fdb5dbe973",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "02-kodierungsvergleich.pq",
+      "quell_sha256": "af60c07ae23a3db17049551b0f62c54f13f00f292d6daaf410cc92ecb4760b94",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "02-torprotokoll.pq",
+      "quell_sha256": "2e6a800391fe6bc3569f3153aeb994fbebe68778184c3474788e30d0814c267b",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "03-festformat-und-einheit.pq",
+      "quell_sha256": "968401c16f8311f4b0bff2e5e926d41c7505c6312c6855ad7d5661ce2593be85",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "03-kulturprofile.pq",
+      "quell_sha256": "823dd29c2dadbfd00389485a3f5dfbf5012c0fc895b6fd0e658a618aeac83aed",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "03-zeitpunkte-und-monat.pq",
+      "quell_sha256": "cf239a685c3d6e656e956b7b7c63bf508808be58e6b2e87a204c41e37ef834fe",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "04-profilwechsel.pq",
+      "quell_sha256": "7f4e740317ce0407632bd44dd20574942a0767bde61ee59346ce219b755c0042",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "04-rohkopf-und-erwartung.pq",
+      "quell_sha256": "e83f5c75d8b8bd1c292544264596e691d8c416307528e4b5f4b54ed428a20d1c",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "04-schemaquarantaene.pq",
+      "quell_sha256": "95ce675d763bfb46c8279f8e1334f0ad54e9abe6fb68137d0d4c9cf1d765f74a",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "05-auswertung.pq",
+      "quell_sha256": "1677817a598b5896f9a56c86672b660243c0330e7d8a5481f9608284e6346d95",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "05-freigabekette.pq",
+      "quell_sha256": "73f5742edf440f21673299cecfa57328b64e3d7e17a5af00529048ca1bc27c7d",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "05-tabellenwerte-auswerten.pq",
+      "quell_sha256": "4d196dfb0058d6114148f5a4e11ff6526fea527956cfa6d350de031f8e3e9c19",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "06-datenformen.pq",
+      "quell_sha256": "0d9e84132a632e2b87d862ca42669c6bba78f31ea3441c305a3f95da669bec8a",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "06-matrix-in-messereignisse.pq",
+      "quell_sha256": "3ff91da9e8db5536b491a8bce49bba260403a20aae209a9456c1b1dc331c07c5",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "06-parallele-listen.pq",
+      "quell_sha256": "5dec50fb400677af09f768084632aec57f7e5105f94ed1073dbc7744ee18a863",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "06-verschachtelte-ereignisse.pq",
+      "quell_sha256": "b0d2754dcdb3a3b24f2920e4fed4d8ab5e2ca2b14c5e06555d38db38cdf3a5d8",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "07-funktionsvertrag.pq",
+      "quell_sha256": "ef6b64249d171d9046882292a24f4517cd307b05a74d14dacb91d64b38ccef85",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "07-kontrollierbarer-vergleich.pq",
+      "quell_sha256": "2e49039b51cb206fb6aa13781aa0e5684adf24a4733a7a1f82480d6a6097734b",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "07-profilgebundene-funktion.pq",
+      "quell_sha256": "5cac2e234b5ad3f0ed7a5c99f1970ccd5c2de4a3ff2fd9bda5c5cbc81db6f645",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "08-ersatz-mit-provenienz.pq",
+      "quell_sha256": "036469462478d5a8e300f2cbf4d27d14859c719978b531f74ce1dc994190cce9",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "08-fehler-und-ersatz.pq",
+      "quell_sha256": "57983f3020bbd9d68cb8833edf714dee34673474ed7942f79fc8b526dd7f740e",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "08-zellfehler-und-meldeluecken.pq",
+      "quell_sha256": "dddbd98b6f768ccf62b3243172c33723492a50ffbe85af307a7b3a38f1c92fe7",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "09-eingangssnapshot.pq",
+      "quell_sha256": "42f116b0a0d623ff274c8b44bb54ea4145f4e0378d856d381dec9839cfcf6157",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "09-fundorte-unterscheiden.pq",
+      "quell_sha256": "9935cf814a8a76c4faa5d55e3e5963130b8fc667e0fb617ce7cc798e1e972224",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "09-ordnerimport.pq",
+      "quell_sha256": "721326442b3fd5de4b220f5bf5780259852125e85f8c329156a3fb1ca2b4274f",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "09-seitenimport.pq",
+      "quell_sha256": "864dc85a9cc82202f4ace4330d8984feebe7e81fa0ed460f77fe0b9c1b7b57c2",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "10-deltaketten.pq",
+      "quell_sha256": "9d888decab03466cbc7e13a7b43c056d279e450e94c19a830858ac87868be287",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "10-inhaltliche-wiederholung.pq",
+      "quell_sha256": "21f5b8245a452839656ddf36a9ef7f7a873a12642badb1bcae7f20eeddfdfb8f",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "10-wiederholungslieferungen.pq",
+      "quell_sha256": "15616e0a3bc7e6ec05dc22867caa0525f44a0bc12422fda5f6eaf69a6a4016a4",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "11-gueltigkeit.pq",
+      "quell_sha256": "cccf0b0945f372a3ec72d5fa7d04a494cbcea593559b39d30d5594b902fbfd8a",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "11-intervallpruefung.pq",
+      "quell_sha256": "20ac5fc042962ebc4fffeaf7c128d48d4cca611228326f3cc7420c053e1de44d",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "11-reproduzierte-historie.pq",
+      "quell_sha256": "8064f4acd116ffee3f56264b11b1f9515639d4b4b715e8e18ab669b2894183f7",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "12-join-kardinalitaet.pq",
+      "quell_sha256": "d20521d2fd84416885eaeea5117c27ceee5e93f3862dc48ebce549dae0a7ba8c",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "12-kostenaufteilung.pq",
+      "quell_sha256": "9b31a16fa0bc517be8a0aa333106a957586e99f2c142d9927418a392cab92a85",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "12-schichtuebersicht.pq",
+      "quell_sha256": "486d2b975b3aded1104ca91f9cf5d46061c5813c25aeb05c5bda15247d0438d9",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "13-grenzprobe.pq",
+      "quell_sha256": "4b90ee48e44cd0a6de3e0da274347338a739731fbe22b4dbe8b43a49f0f6ba42",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "15-vergleichssemantik.pq",
+      "quell_sha256": "dd594c335ade6441cf27a522ea206a6da4309272ec582f4909ec37ee8449f195",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "16-messfenster.pq",
+      "quell_sha256": "b03b5b69f909dda2c44210f0544780207809f692d836e76d2d22507405e553b1",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "16-messprotokoll.pq",
+      "quell_sha256": "1749b993e9b7f74fe87abe00de3aab1accd5b45c472a22f3b7ede776dd3a8647",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "16-messreihe-mit-ausfaellen.pq",
+      "quell_sha256": "224a52c865c0e23fa948d7e6399c9f2cea24f4f74c9d128e4a07ef9d08e74082",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "17-freigabe-der-datenfluesse.pq",
+      "quell_sha256": "fee54833eb2e12b932d62ea93f54b6324fe2cf2bb262ac3b1a4181e503ee3e88",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "17-quellenplan.pq",
+      "quell_sha256": "e64f1f33dec6bd7f4493c4fa0da9172a1930ffba5f718c9fe668db11fc6e2a37",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "18-freigabefenster.pq",
+      "quell_sha256": "4bb6f84e193ecfa1642c8842c56b61951e9734f37ba56df5cbca634b4d779bbe",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "18-umgebungsprofile.pq",
+      "quell_sha256": "da358c7c33a7974fdf0099f62cca60e6427a431c566d314898959fe1290d89a6",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "18-verbindungsabnahme.pq",
+      "quell_sha256": "ef4fd0831ee9ba0cdaa1b440746e73ddac8a80812e22666f01e9bdbe1d33c407",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "19-audit-teilrefresh.pq",
+      "quell_sha256": "300270cc3d51c6a2822ff40522bad42e1fa778c2dcaf3efdee0b12e8448eb367",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "19-betriebsfrist.pq",
+      "quell_sha256": "61f9d49692020b7dc8d425038de322ed55aa8135ad19d6765d5cd9767dc86e7a",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "19-refresh-audit.pq",
+      "quell_sha256": "9c2a1737205ddf69930e0ba43eaca864b6e8eb46e2fd8ff807d1a470c1b1cad6",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "20-fortschrittsmarke.pq",
+      "quell_sha256": "7dcd3a4bf83f3555940fcbbe627ac104aacac697e8a31304ef7023e7e51f1147",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "20-korrektur-ueber-partitionen.pq",
+      "quell_sha256": "4ae856e91cb788999d59a6073fb37d4c8eb68cf185dadee676e3507d29b56a87",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "20-partitionsgrenzen.pq",
+      "quell_sha256": "2c469bc0366c2e941c5db3b944e47f33a1db41dd6a1e8cbae395fc8a96369a35",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "21-belegschluessel-abgleichen.pq",
+      "quell_sha256": "c0a956229ea4c9d434330179e1ac6de602795483b243275cb5699d5746d63849",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "21-toleranz-und-vollstaendigkeit.pq",
+      "quell_sha256": "13e24216ed8a29df766791885b32fcd55f92ec1ee2991bcf355a90078a9956f9",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "21-uebergabebilanz.pq",
+      "quell_sha256": "c69f2e7c5850c25c73f7964a1089432f1fdac8ba25af42bddaebc51aff13b1d9",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "22-versionswechsel-mit-vorbedingung.pq",
+      "quell_sha256": "03d0cde8e07d80c79ac5f04753e07b0d2fbd6c03a2093f89458b0a0da4cdc8a1",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "22-wiedereinspielung.pq",
+      "quell_sha256": "693a32acbfb7573bb1419ecc4dba359025f396e7fb954d1f9c115da0afa6156d",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "22-zustand-nach-timeout.pq",
+      "quell_sha256": "7168afb60d8d19f66090a1336406bc02ccade7d3407808cf7dc28ae4321075b4",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "23-arbeitsmappenobjekt/Belege",
+      "quell_sha256": "92ea000015076512c9e70794d6cc37e55808ba1d58bc443257420845029a8dfb",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "23-arbeitsmappenobjekt/BelegeAlt",
+      "quell_sha256": "92ea000015076512c9e70794d6cc37e55808ba1d58bc443257420845029a8dfb",
+      "erwarteter_fehler": "Arbeitsmappe.Objekt"
+    },
+    {
+      "fall": "23-audit-zwischen-hosts.pq",
+      "quell_sha256": "c7c3eb233dd4d557552a0736fe70639f80cbd7b4aa1b285417a3e79f458893b0",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "23-hostprobe.pq",
+      "quell_sha256": "5ab6fea3ff4e8485d8ac953f6cd7877462c8ac1573c9dde09ec9d100c8be1e7e",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "23-kennzahlenebene.pq",
+      "quell_sha256": "b64b1e334616c9557fd6b2fc9d4719723934c2e2d39974cd9ca818c976981612",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "24-abschlussakte.pq",
+      "quell_sha256": "849413832ab9a74e3d96318aa70dde7fc41927a0319d1cdcae0023d4c8efb9ca",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "24-formatwechsel.pq",
+      "quell_sha256": "6df3202d33d869ad9fa612b21b38a4cb03a3b3d21dd4be55083831603f35b188",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "24-freigabekette-lesen.pq",
+      "quell_sha256": "320f786a8d14ed9dc0daa3c0d205cb517e0a5e22954cb9999ca1505f326e8642",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "24-pruefmatrix.pq",
+      "quell_sha256": "c8727fb19f6ceb5f1f042b24044fe1058bc200d53e80cb89f7e666848795e2d9",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "monatskontrolle.pq",
+      "quell_sha256": "d783c17262a5b6004359896fc15f75ab59f802c6ae20e0623cd393693ea74b30",
+      "erwarteter_fehler": null
+    },
+    {
+      "fall": "doppelter Schlüssel",
+      "quell_sha256": "d783c17262a5b6004359896fc15f75ab59f802c6ae20e0623cd393693ea74b30",
+      "erwarteter_fehler": "Lieferkontrolle"
+    },
+    {
+      "fall": "positives Vorzeichen",
+      "quell_sha256": "d783c17262a5b6004359896fc15f75ab59f802c6ae20e0623cd393693ea74b30",
+      "erwarteter_fehler": "Lieferkontrolle"
+    }
+  ],
+  "separate_aufrufe": [
+    {
+      "datei": "13-faltversuch.pq",
+      "sha256": "1fa38b87162b01fcd8e28c84fa400f5fa9a9386afd5043fa47ab4fb17f261707"
+    },
+    {
+      "datei": "14-faltvarianten.pq",
+      "sha256": "2766495abd1c3a0b0ab000f64350bc222c548e48f4873adb82343a29f8897e8e"
+    },
+    {
+      "datei": "14-werkfilter.pq",
+      "sha256": "20d4c228d28d98e5bcb7d0060ce73f7b2b5fe62dbccd65057dd96d0a2b89c2d4"
+    },
+    {
+      "datei": "15-native-faltvariante.pq",
+      "sha256": "ba9fe9a7f9588513a14906b742288bf8e8774d4972364438aa84977a8da919bb"
+    },
+    {
+      "datei": "15-teilfaltung.pq",
+      "sha256": "e2fd62bff2520716dfccbd774e1dac5b8c0941a8fc27c04422eeecc66abf6108"
+    }
+  ]
+}
